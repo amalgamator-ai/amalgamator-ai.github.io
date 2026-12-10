@@ -418,16 +418,6 @@ pre {
   margin: 1.25rem 0;
 }
 
-.prose .table-scroll {
-  overflow-x: auto;
-  margin: 1.25rem 0;
-}
-
-.prose .table-scroll table {
-  min-width: 36rem;
-  margin: 0;
-}
-
 .prose th,
 .prose td {
   border: 1px solid var(--line);
