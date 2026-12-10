@@ -53,7 +53,7 @@ of fallible allocation APIs that return failure instead of aborting, a hard
 memory limit that bounds the delayed handling, and a reset of every global that
 survives between requests. It touches **389 files, adds 10,759 lines, and
 deletes 988** across the engine, its extensions, and roughly 200 new
-regression tests. The commit message is four bullet points; the diff is a
+regression tests. The commit message is two bullet points; the diff is a
 small book.
 
 ## What makes this backport hard
@@ -91,8 +91,8 @@ wrong one, and nothing but building, testing and reading says which.
 The fix was committed directly on the **PHP-8.2 branch**, by Arnaud Le Blanc
 on October 18, 2026. From there the maintainers did not backport it in the
 usual cherry-pick sense at all: they **merged whole branches upward**. On
-October 21, Ilija Tovilo committed four merges — 8.2 into
-8.3, 8.3 into 8.4, 8.4 into 8.5, 8.6 into master — so every branch and
+October 21, Ilija Tovilo committed five merges — 8.2 into
+8.3, 8.3 into 8.4, 8.4 into 8.5, 8.5 into 8.6, and 8.6 into master — so every branch and
 master received the fix in one coordinated rollout.
 
 This is routine PHP release engineering, and the mechanism works well because
@@ -213,7 +213,7 @@ near-identical patches, so verdicts should be read as a band, not a grade.
 The system also reports "tests pass," "build is green" and "patch matches
 the reference" as separate facts, so a maintainer can weigh the test results, audit, and coverage gaps in a release decision.
 
-**The backward port.** PHP 8.1 is end-of-life. The humans’ forward merge chain never reached it. Amalgamator produced a candidate port of the broader redesign in about an hour. Its dossier records where coverage falls short: opcache/JIT and attribute construction still rely on the old bailout path. For 8.1 the judge scores the port against the original 8.2 fix. PHP’s minimal 8.1 source backport was not the comparison reference.
+**The backward port.** PHP 8.1 is end-of-life. The humans’ forward merge chain never reached it. Amalgamator produced a candidate port of the broader redesign in about an hour. The independent review rated the 8.1 port partial against the original 8.2 fix. For 8.1 the judge scores the port against the original 8.2 fix. PHP’s minimal 8.1 source backport was not the comparison reference.
 
 ## Two ways to move the same fix
 
